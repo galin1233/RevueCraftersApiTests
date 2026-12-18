@@ -1,0 +1,31 @@
+name: API Tests CI
+
+on:
+  push:
+    branches: [ main ]
+
+env:
+  REVUE_BASE_URL: http://144.91.123.158:91
+  REVUE_EMAIL: Gmihalev148@gmail.com
+  REVUE_PASSWORD: galin1233
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore packages
+        run: dotnet restore
+
+      - name: Build solution
+        run: dotnet build --no-restore
+
+      - name: Run all tests
+        run: dotnet test --no-build
